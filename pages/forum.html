@@ -1,0 +1,119 @@
+<div class="page" id="page-forum">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; gap:16px; flex-wrap:wrap;">
+    <!-- Pill filters -->
+    <div class="pill-row" id="forumCategoryFilter" style="margin-bottom:0;">
+      <div class="pill active" onclick="filterForum('semua', this)">Semua Diskusi</div>
+      <div class="pill" onclick="filterForum('Karir', this)">💼 Karir</div>
+      <div class="pill" onclick="filterForum('Akademik', this)">🎓 Akademik</div>
+      <div class="pill" onclick="filterForum('Santai', this)">☕ Santai</div>
+      <div class="pill" onclick="filterForum('Pengumuman', this)">📢 Pengumuman</div>
+    </div>
+    
+    <button class="btn btn-accent btn-sm" onclick="openCreatePostModal()">+ Buat Postingan Baru</button>
+  </div>
+
+  <div class="search-bar">
+    <input class="search-input" id="forumSearch" placeholder="Cari topik diskusi atau penulis..." oninput="renderForum()">
+  </div>
+
+  <!-- Forum Thread List -->
+  <div style="display:flex; flex-direction:column; gap:16px;" id="forumPostsList">
+    <!-- Posts injected here by renderForum() -->
+  </div>
+
+  <!-- Create Post Modal -->
+  <div class="modal-bg" id="createPostModal" onclick="closeForumModals(event)">
+    <div class="modal" style="max-width: 600px;">
+      <button class="modal-close" onclick="closeCreatePostModal()">✕</button>
+      <h2 style="font-family:'Playfair Display',serif; margin-bottom:1.2rem;">Buat Postingan Baru</h2>
+      
+      <div id="createPostAlert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Judul Postingan</label>
+        <input class="form-control" id="postTitle" placeholder="Masukkan judul diskusi yang menarik...">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Kategori</label>
+        <select class="form-control" id="postCategory">
+          <option value="Karir">💼 Karir</option>
+          <option value="Akademik">🎓 Akademik</option>
+          <option value="Santai">☕ Santai</option>
+          <option value="Pengumuman">📢 Pengumuman</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Isi Diskusi</label>
+        <textarea class="form-control" id="postContent" rows="6" placeholder="Bagikan pemikiran, pertanyaan, atau informasi Anda di sini..."></textarea>
+      </div>
+
+      <!-- Poll Toggle Checkbox -->
+      <div class="form-group" style="margin-top: 1rem; margin-bottom: 1rem;">
+        <label class="form-label" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-weight: 600;">
+          <input type="checkbox" id="enablePollCheckbox" onchange="togglePollFields(this.checked)" style="width: 17px; height: 17px; cursor: pointer;">
+          📊 Tambahkan Polling (Pemungutan Suara)
+        </label>
+      </div>
+
+      <!-- Poll Fields Container (hidden by default) -->
+      <div id="pollFieldsContainer" style="display: none; background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.2rem; box-shadow: inset 0 1px 4px rgba(0,0,0,0.03);">
+        <div class="form-group">
+          <label class="form-label">Pertanyaan Polling</label>
+          <input class="form-control" id="pollQuestion" placeholder="Pertanyaan polling Anda (Opsional, kosongkan untuk menggunakan Judul)">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Pilihan Jawaban (Minimal 2)</label>
+          <div id="pollOptionsInputsList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input class="form-control poll-option-input" placeholder="Pilihan 1">
+              <span style="color: var(--text3); font-size: 13px; font-weight: 600; width: 24px; text-align: center;">1</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input class="form-control poll-option-input" placeholder="Pilihan 2">
+              <span style="color: var(--text3); font-size: 13px; font-weight: 600; width: 24px; text-align: center;">2</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="addPollOptionInputField()">➕ Tambah Pilihan</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:1.5rem;">
+        <button class="btn btn-primary" onclick="submitForumPost()">Kirim Postingan</button>
+        <button class="btn btn-outline" onclick="closeCreatePostModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thread Detail & Comments Modal -->
+  <div class="modal-bg" id="forumDetailModal" onclick="closeForumModals(event)">
+    <div class="modal" style="max-width: 700px; width: 95%;">
+      <button class="modal-close" onclick="closeForumDetailModal()">✕</button>
+      
+      <div id="forumDetailContent">
+        <!-- Post content details injected here -->
+      </div>
+      
+      <div class="divider"></div>
+      
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:1rem;">Komentar (<span id="forumDetailCommentCount">0</span>)</h3>
+      
+      <!-- Comment List -->
+      <div id="forumCommentsList" style="display:flex; flex-direction:column; gap:12px; margin-bottom:1.5rem;">
+        <!-- Comments injected here -->
+      </div>
+      
+      <!-- Write Comment Form -->
+      <div style="background:var(--surface2); padding:1rem; border-radius:var(--radius); border:1px solid var(--border);">
+        <div style="font-weight:600; font-size:13px; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <span>💬</span> Tulis Komentar Anda
+        </div>
+        <textarea class="form-control" id="newCommentContent" rows="3" placeholder="Tulis tanggapan atau komentar yang sopan..."></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+          <button class="btn btn-accent btn-sm" onclick="submitForumComment()">Kirim Komentar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

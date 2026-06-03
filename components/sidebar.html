@@ -1,0 +1,55 @@
+<div class="sidebar">
+  <div class="sidebar-brand" style="display: flex; align-items: center; gap: 12px; padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+    <img src="logo.png" alt="JFUIN Logo" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #ffffff; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+    <div style="display: flex; flex-direction: column;">
+      <span class="brand-logo" style="font-size: 1.3rem; font-weight: 700; color: #ffffff; letter-spacing: 0.05em; line-height: 1.1;">JFUIN</span>
+      <span class="brand-sub" style="font-size: 9px; color: rgba(255,255,255,0.85); letter-spacing: 0.05em; margin-top: 2px; text-transform: uppercase;">Japan Community</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Menu Utama</div>
+    <div class="nav-item" id="navBeranda" onclick="goPage('beranda',this)">
+      🏠 Beranda
+    </div>
+    <div class="nav-item active" id="navDashboard" onclick="goPage('dashboard',this)">
+      📊 Dasbor
+    </div>
+    <div class="nav-item" id="navAnggota" onclick="goPage('anggota',this)">
+      👥 Data Anggota
+    </div>
+    <div class="nav-item" id="navForum" onclick="goPage('forum',this)">
+      💬 Forum Diskusi
+    </div>
+    <div class="nav-item" id="navInfo" onclick="goPage('info',this)">
+      ℹ️ Informasi Organisasi
+    </div>
+    <div class="nav-item" id="navAgenda" onclick="goPage('agenda',this)">
+      📅 Agenda &amp; Kegiatan
+    </div>
+
+    <div class="nav-section" id="adminNavSection">Admin</div>
+    <div class="nav-item" id="navPendaftaran" onclick="goPage('pendaftaran',this)">
+      📝 Pendaftaran Baru
+    </div>
+    <div class="nav-item" id="navLaporan" onclick="goPage('laporan',this)">
+      📊 Laporan Data
+    </div>
+
+    <div class="nav-section">Akun</div>
+    <div class="nav-item" id="navProfil" onclick="goPage('profil',this)">
+      👤 Profil Saya
+    </div>
+    <div class="nav-item" onclick="doLogout()">
+      🚪 Keluar
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div>
+        <div class="user-name" id="sidebarName">Administrator</div>
+        <div class="user-role" id="sidebarRole">Admin</div>
+      </div>
+    </div>
+  </div>
+</div>

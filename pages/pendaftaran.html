@@ -1,0 +1,55 @@
+<div class="page" id="page-pendaftaran">
+  <div class="form-panel">
+    <div class="section-title"><span class="accent-dot"></span> Formulir Pendaftaran Anggota Baru</div>
+    <div id="pendaftaranAlert"></div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="form-label">Nama Lengkap *</label>
+        <input class="form-control" id="pNama" type="text" placeholder="Nama lengkap">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Username *</label>
+        <input class="form-control" id="pUsername" type="text" placeholder="username (contoh: budisantoso)">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Email *</label>
+        <input class="form-control" id="pEmail" type="email" placeholder="email@contoh.com">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Kata Sandi (Password) *</label>
+        <input class="form-control" id="pPassword" type="password" placeholder="Buat kata sandi untuk login">
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+          <input type="checkbox" id="toggleAdminRegPass" onclick="togglePasswordVisibility('pPassword')" style="cursor: pointer;">
+          <label for="toggleAdminRegPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jurusan *</label>
+        <input class="form-control" id="pJurusan" type="text" placeholder="Jurusan kuliah">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Angkatan *</label>
+        <input class="form-control" id="pAngkatan" type="number" placeholder="Tahun angkatan">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Asal *</label>
+        <select class="form-control" id="pAsal" onchange="document.getElementById('pAsalLainnyaDiv').style.display = this.value === 'Lainnya' ? 'block' : 'none'">
+          <option value="UIN Jakarta">UIN Jakarta</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group" id="pAsalLainnyaDiv" style="display:none;">
+        <label class="form-label">Sebutkan Asal Lainnya *</label>
+        <input class="form-control" id="pAsalLainnya" type="text" placeholder="Nama universitas/instansi">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Waifu / Husbu</label>
+        <input class="form-control" id="pWaifu" type="text" placeholder="Siapa waifu atau husbu kamu?">
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:1rem;">
+      <button class="btn btn-primary" onclick="daftarAnggota()">Daftarkan Anggota</button>
+      <button class="btn btn-outline" onclick="clearPendaftaran()">Bersihkan</button>
+    </div>
+  </div>
+</div>

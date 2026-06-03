@@ -1,0 +1,63 @@
+<div class="page" id="page-profil">
+  <div class="form-panel">
+    <div class="section-title"><span class="accent-dot"></span> Profil Saya</div>
+    <div id="profilAlert"></div>
+    <div class="form-grid" id="profilFormContainer">
+      <div class="form-group full">
+        <label class="form-label">Nama Lengkap *</label>
+        <input class="form-control" id="profNama" type="text" placeholder="Nama lengkap">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Email *</label>
+        <input class="form-control" id="profEmail" type="email" placeholder="email@contoh.com" readonly style="background:var(--surface2); cursor:not-allowed;">
+        <small style="color:var(--text3); font-size:11px;">Email tidak dapat diubah karena digunakan sebagai ID Login.</small>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Kata Sandi Baru</label>
+        <input class="form-control" id="profPassword" type="password" placeholder="Kosongkan jika tidak ingin mengubah kata sandi">
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+          <input type="checkbox" id="toggleProfPass" onclick="togglePasswordVisibility('profPassword')" style="cursor: pointer;">
+          <label for="toggleProfPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jurusan *</label>
+        <input class="form-control" id="profJurusan" type="text" placeholder="Jurusan kuliah">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Angkatan *</label>
+        <input class="form-control" id="profAngkatan" type="number" placeholder="Tahun angkatan">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Asal *</label>
+        <select class="form-control" id="profAsal" onchange="document.getElementById('profAsalLainnyaDiv').style.display = this.value === 'Lainnya' ? 'block' : 'none'">
+          <option value="UIN Jakarta">UIN Jakarta</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group" id="profAsalLainnyaDiv" style="display:none;">
+        <label class="form-label">Sebutkan Asal Lainnya *</label>
+        <input class="form-control" id="profAsalLainnya" type="text" placeholder="Nama universitas/instansi">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Waifu / Husbu (Opsional)</label>
+        <input class="form-control" id="profWaifu" type="text" placeholder="Siapa waifu atau husbu kamu?">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔵 Facebook (Link / Username)</label>
+        <input class="form-control" id="profFacebook" type="text" placeholder="contoh: facebook.com/username atau username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">📸 Instagram (Username)</label>
+        <input class="form-control" id="profInstagram" type="text" placeholder="contoh: @username atau username">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">👾 Discord Username</label>
+        <input class="form-control" id="profDiscord" type="text" placeholder="contoh: username#0000 atau username">
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:1rem;" id="profilBtnContainer">
+      <button class="btn btn-primary" onclick="simpanProfil()">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>

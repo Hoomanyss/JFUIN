@@ -1,0 +1,90 @@
+<div class="modal-bg" id="memberModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="modal-bg" id="agendaModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAgendaModal()">✕</button>
+    <h2 style="font-family:'Playfair Display',serif; margin-bottom:1.2rem;">Tambah Agenda</h2>
+    <div class="form-group">
+      <label class="form-label">Judul Kegiatan</label>
+      <input class="form-control" id="agTitle">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tanggal</label>
+      <input class="form-control" id="agDate" type="date">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="form-group">
+        <label class="form-label">Waktu</label>
+        <input class="form-control" id="agTime" type="time">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kategori</label>
+        <select class="form-control" id="agKat">
+          <option value="rapat">Rapat</option>
+          <option value="pelatihan">Pelatihan</option>
+          <option value="event">Event</option>
+          <option value="sosial">Kegiatan Sosial</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Lokasi</label>
+      <input class="form-control" id="agLoc" placeholder="Nama tempat / Online">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-control" id="agDesc" rows="3" style="resize:vertical;"></textarea>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:1rem;">
+      <button class="btn btn-primary" onclick="saveAgenda()">Simpan Agenda</button>
+      <button class="btn btn-outline" onclick="closeAgendaModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="announcementModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAnnouncementModal()">✕</button>
+    <h2 style="font-family:'Playfair Display',serif; margin-bottom:1.2rem;">Tambah Pengumuman</h2>
+    <div class="form-group">
+      <label class="form-label">Judul Pengumuman</label>
+      <input class="form-control" id="annTitle" placeholder="Masukkan judul pengumuman...">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="form-group">
+        <label class="form-label">Kategori / Label</label>
+        <select class="form-control" id="annCategory">
+          <option value="Penting">Penting</option>
+          <option value="Informasi">Informasi</option>
+          <option value="Kegiatan">Kegiatan</option>
+          <option value="Pengumuman">Pengumuman</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tanggal</label>
+        <input class="form-control" id="annDate" type="date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Warna Border Aksen</label>
+      <select class="form-control" id="annBorder">
+        <option value="#9b2226">Merah (Penting / Mendesak)</option>
+        <option value="#c9a84c">Emas (Aksen / Sorotan)</option>
+        <option value="#2d6a4f">Hijau (Sukses / Umum)</option>
+        <option value="#1a4e8a">Biru (Informasi / Kegiatan)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Isi Pengumuman</label>
+      <textarea class="form-control" id="annContent" rows="4" placeholder="Detail pengumuman..." style="resize:vertical;"></textarea>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:1rem;">
+      <button class="btn btn-primary" onclick="saveAnnouncement()">Simpan Pengumuman</button>
+      <button class="btn btn-outline" onclick="closeAnnouncementModal()">Batal</button>
+    </div>
+  </div>
+</div>

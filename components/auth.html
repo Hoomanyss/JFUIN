@@ -1,0 +1,90 @@
+<div id="auth">
+  <div class="auth-wrapper">
+    <div class="auth-banner">
+      <img src="logo.png" alt="JFUIN Logo" style="width: 140px; height: 140px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,0.15); margin-bottom: 1.5rem; object-fit: cover;">
+      <div class="auth-tagline" style="margin-top: 0;">Japan Community of UIN Jakarta</div>
+
+    </div>
+    <div class="auth-right">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchAuthTab('login')">Masuk</div>
+          <div class="auth-tab" onclick="switchAuthTab('register')">Daftar</div>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="loginPanel">
+          <h2 class="auth-title">Selamat datang</h2>
+          <p class="auth-sub">Masuk ke akun Anda untuk melanjutkan.</p>
+          <div id="loginAlert"></div>
+          <div class="form-group">
+            <label class="form-label">Email / Username / ID Anggota</label>
+            <input class="form-control" id="loginEmail" type="text" placeholder="Username, email, atau ID">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kata Sandi</label>
+            <input class="form-control" id="loginPass" type="password" placeholder="••••••••">
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+              <input type="checkbox" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPass')" style="cursor: pointer;">
+              <label for="toggleLoginPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+            </div>
+          </div>
+          <button class="btn btn-primary mt-2" onclick="doLogin()">Masuk ke Sistem</button>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="registerPanel" style="display:none;">
+          <h2 class="auth-title">Daftar Anggota</h2>
+          <p class="auth-sub">Isi formulir berikut untuk mendaftar sebagai anggota.</p>
+          <div id="regAlert"></div>
+          <div class="form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Nama Lengkap</label>
+              <input class="form-control" id="regNama" type="text" placeholder="Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input class="form-control" id="regUsername" type="text" placeholder="budisantoso">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-control" id="regEmail" type="email" placeholder="budi@email.com">
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Kata Sandi</label>
+              <input class="form-control" id="regPass" type="password" placeholder="Minimal 6 karakter">
+              <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+                <input type="checkbox" id="toggleRegPass" onclick="togglePasswordVisibility('regPass')" style="cursor: pointer;">
+                <label for="toggleRegPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Jurusan</label>
+              <input class="form-control" id="regJurusan" type="text" placeholder="Jurusan kuliah">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Angkatan</label>
+              <input class="form-control" id="regAngkatan" type="number" placeholder="Tahun angkatan">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asal</label>
+              <select class="form-control" id="regAsal" onchange="document.getElementById('regAsalLainnyaDiv').style.display = this.value === 'Lainnya' ? 'block' : 'none'">
+                <option value="UIN Jakarta">UIN Jakarta</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group" id="regAsalLainnyaDiv" style="display:none;">
+              <label class="form-label">Sebutkan Asal Lainnya</label>
+              <input class="form-control" id="regAsalLainnya" type="text" placeholder="Nama universitas/instansi">
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Waifu / Husbu (Opsional)</label>
+              <input class="form-control" id="regWaifu" type="text" placeholder="Siapa waifu atau husbu kamu?">
+            </div>
+          </div>
+          <button class="btn btn-primary mt-2" onclick="doRegister()">Daftarkan Saya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

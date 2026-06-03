@@ -1,0 +1,30 @@
+<div class="page" id="page-anggota">
+  <div class="search-bar">
+    <input class="search-input" id="memberSearch" type="text" placeholder="🔍  Cari nama, ID, email, atau divisi..." oninput="renderMemberTable()">
+    <select class="form-control" style="width:180px;" id="memberFilterStatus" onchange="renderMemberTable()">
+      <option value="">Semua Keanggotaan</option>
+      <option value="Aktif">Aktif</option>
+      <option value="Nonaktif">Nonaktif</option>
+    </select>
+    <select class="form-control" style="width:180px;" id="memberFilterVerification" onchange="renderMemberTable()">
+      <option value="">Semua Verifikasi</option>
+      <option value="Valid">Valid</option>
+      <option value="belum Valid">belum Valid</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Anggota</th>
+          <th>Divisi Admin</th>
+          <th>Jurusan (Angkatan)</th>
+          <th>Asal</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="memberTableBody"></tbody>
+    </table>
+  </div>
+</div>

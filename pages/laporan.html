@@ -1,0 +1,48 @@
+<div class="page" id="page-laporan">
+  <div class="stat-grid" style="margin-bottom:1.5rem;">
+    <div class="stat-card c-gold">
+      <div class="stat-label">Total Anggota</div>
+      <div class="stat-val" id="repTotal">0</div>
+    </div>
+    <div class="stat-card c-green">
+      <div class="stat-label">Terverifikasi (Valid)</div>
+      <div class="stat-val" id="repValid">0</div>
+    </div>
+    <div class="stat-card c-red">
+      <div class="stat-label">Nonaktif</div>
+      <div class="stat-val" id="repNonaktif">0</div>
+    </div>
+    <div class="stat-card c-blue">
+      <div class="stat-label">Belum Verifikasi</div>
+      <div class="stat-val" id="repBelumValid">0</div>
+    </div>
+  </div>
+
+  <div class="report-grid">
+    <div class="card">
+      <div class="card-title">Distribusi per Jurusan</div>
+      <div class="chart-bar-wrap" id="jurusanChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Distribusi per Asal Kampus</div>
+      <div class="chart-bar-wrap" id="asalChart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem;">
+      Rekap Anggota Lengkap
+      <button class="btn btn-outline btn-sm" onclick="downloadCSV()">⬇ Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Nama</th><th>Email</th><th>Role / Divisi</th><th>Jurusan (Angkatan)</th><th>Asal Kampus</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
