@@ -7,7 +7,7 @@
     </div>
     <div class="auth-right">
       <div class="auth-box">
-        <div class="auth-tabs">
+        <div class="auth-tabs" id="authTabs">
           <div class="auth-tab active" onclick="switchAuthTab('login')">Masuk</div>
           <div class="auth-tab" onclick="switchAuthTab('register')">Daftar</div>
         </div>
@@ -24,12 +24,44 @@
           <div class="form-group">
             <label class="form-label">Kata Sandi</label>
             <input class="form-control" id="loginPass" type="password" placeholder="••••••••">
-            <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
-              <input type="checkbox" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPass')" style="cursor: pointer;">
-              <label for="toggleLoginPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPass')" style="cursor: pointer;">
+                <label for="toggleLoginPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+              </div>
+              <a href="#" onclick="switchAuthTab('forgot'); return false;" style="color: var(--primary); text-decoration: none; font-weight: 500;">Lupa Kata Sandi?</a>
             </div>
           </div>
           <button class="btn btn-primary mt-2" onclick="doLogin()">Masuk ke Sistem</button>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div id="forgotPanel" style="display:none;">
+          <h2 class="auth-title">Lupa Kata Sandi</h2>
+          <p class="auth-sub">Masukkan email Anda untuk menerima tautan pemulihan kata sandi.</p>
+          <div id="forgotAlert"></div>
+          <div class="form-group">
+            <label class="form-label">Email Terdaftar</label>
+            <input class="form-control" id="forgotEmail" type="email" placeholder="budi@email.com">
+          </div>
+          <button class="btn btn-primary mt-2" onclick="doSendForgotPasswordEmail()">Kirim Link Reset</button>
+          <button class="btn btn-outline mt-2" style="width: 100%;" onclick="switchAuthTab('login')">Kembali ke Login</button>
+        </div>
+
+        <!-- RESET PASSWORD -->
+        <div id="resetPanel" style="display:none;">
+          <h2 class="auth-title">Atur Ulang Kata Sandi</h2>
+          <p class="auth-sub">Masukkan kata sandi baru Anda di bawah ini.</p>
+          <div id="resetAlert"></div>
+          <div class="form-group">
+            <label class="form-label">Kata Sandi Baru</label>
+            <input class="form-control" id="resetPass" type="password" placeholder="Minimal 6 karakter">
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--text2); user-select: none;">
+              <input type="checkbox" id="toggleResetPass" onclick="togglePasswordVisibility('resetPass')" style="cursor: pointer;">
+              <label for="toggleResetPass" style="cursor: pointer; margin: 0;">Lihat Kata Sandi</label>
+            </div>
+          </div>
+          <button class="btn btn-primary mt-2" onclick="doResetPassword()">Ubah Kata Sandi</button>
         </div>
 
         <!-- REGISTER -->

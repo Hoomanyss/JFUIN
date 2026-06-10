@@ -370,27 +370,133 @@ document.addEventListener('DOMContentLoaded', async () => {
         localStorage.setItem('jfuin_clean_v3', 'true');
     }
 
+    const isRecovery = window.location.hash.includes('type=recovery');
+
     await initData();
     
     // Check if user has verified their email via Gmail
-    await checkEmailVerification();
+    if (!isRecovery) {
+        await checkEmailVerification();
+    }
 
     const savedUser = localStorage.getItem('jfuin_user');
-    if (savedUser) {
+    if (savedUser && !isRecovery) {
         currentUser = JSON.parse(savedUser);
         enterApp();
     } else {
         await loadComponent('components/auth.html', 'root');
-        showPendingVerificationAlert();
-        showHashErrorAlert();
+        if (isRecovery) {
+            switchAuthTab('reset');
+        } else {
+            showPendingVerificationAlert();
+            showHashErrorAlert();
+        }
     }
 });
 
 // ===== AUTH FUNCTIONS =====
 function switchAuthTab(tab) {
-  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1)));
-  document.getElementById('loginPanel').style.display = tab==='login' ? '' : 'none';
-  document.getElementById('registerPanel').style.display = tab==='register' ? '' : 'none';
+  const tabsContainer = document.getElementById('authTabs');
+  const loginPanel = document.getElementById('loginPanel');
+  const registerPanel = document.getElementById('registerPanel');
+  const forgotPanel = document.getElementById('forgotPanel');
+  const resetPanel = document.getElementById('resetPanel');
+
+  document.querySelectorAll('.auth-tab').forEach((t,i) => {
+    t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1));
+  });
+
+  if (loginPanel) loginPanel.style.display = tab === 'login' ? '' : 'none';
+  if (registerPanel) registerPanel.style.display = tab === 'register' ? '' : 'none';
+  if (forgotPanel) forgotPanel.style.display = tab === 'forgot' ? '' : 'none';
+  if (resetPanel) resetPanel.style.display = tab === 'reset' ? '' : 'none';
+
+  if (tabsContainer) {
+    tabsContainer.style.display = (tab === 'login' || tab === 'register') ? '' : 'none';
+  }
+}
+
+async function doSendForgotPasswordEmail() {
+  const email = document.getElementById('forgotEmail').value.trim();
+  const alertEl = document.getElementById('forgotAlert');
+  if (!email) {
+    alertEl.innerHTML = '<div class="alert alert-danger">Mohon masukkan email Anda.</div>';
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+    if (error) throw error;
+    alertEl.innerHTML = '<div class="alert alert-success">Link reset password telah dikirim ke email Anda. Silakan periksa inbox Gmail Anda.</div>';
+  } catch (e) {
+    console.error('Failed to send reset password email:', e);
+    alertEl.innerHTML = `<div class="alert alert-danger">Gagal mengirim email reset: ${e.message || e}</div>`;
+  }
+}
+
+async function doResetPassword() {
+  const newPassword = document.getElementById('resetPass').value;
+  const alertEl = document.getElementById('resetAlert');
+  if (!newPassword || newPassword.length < 6) {
+    alertEl.innerHTML = '<div class="alert alert-danger">Kata sandi baru minimal 6 karakter.</div>';
+    return;
+  }
+
+  try {
+    // 1. Dapatkan sesi pemulihan dari Supabase Auth
+    const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!session || !session.user) {
+      throw new Error('Sesi pemulihan tidak ditemukan atau telah kedaluwarsa. Silakan ajukan ulang link reset.');
+    }
+
+    const email = session.user.email.toLowerCase();
+
+    // 2. Perbarui kata sandi di Supabase Auth
+    const { error: authError } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+    if (authError) throw authError;
+
+    // 3. Hash kata sandi baru untuk disimpan di tabel database 'members'
+    const hashedPass = await hashPassword(newPassword);
+    
+    // Perbarui data kata sandi di tabel database 'members'
+    const { error: dbError } = await supabaseClient
+      .from('members')
+      .update({ password: hashedPass })
+      .eq('email', email);
+    if (dbError) throw dbError;
+
+    // 4. Perbarui data lokal di cache jika ada
+    const localMember = members.find(m => m.email.toLowerCase() === email);
+    if (localMember) {
+      localMember.password = hashedPass;
+      saveToStorage();
+    }
+
+    // Keluar dari sesi
+    await supabaseClient.auth.signOut();
+
+    // Tampilkan notifikasi sukses di halaman masuk
+    alertEl.innerHTML = '<div class="alert alert-success">Kata sandi berhasil diubah! Mengarahkan ke halaman login...</div>';
+    setTimeout(async () => {
+      // Hapus hash pemulihan dari URL agar tidak memicu deteksi pemulihan kembali
+      history.replaceState(null, null, ' ');
+      // Muat ulang halaman login
+      await loadComponent('components/auth.html', 'root');
+      const loginAlert = document.getElementById('loginAlert');
+      if (loginAlert) {
+        loginAlert.innerHTML = '<div class="alert alert-success">Kata sandi Anda berhasil diatur ulang. Silakan masuk dengan kata sandi baru Anda.</div>';
+      }
+    }, 2500);
+
+  } catch (e) {
+    console.error('Failed to reset password:', e);
+    alertEl.innerHTML = `<div class="alert alert-danger">Gagal mereset kata sandi: ${e.message || e}</div>`;
+  }
 }
 
 async function doLogin() {
